@@ -14,7 +14,7 @@
   "llmModel": "claude-sonnet-4-6",
   "llmApiKey": "OPTIONAL-PER-RUN-API-KEY",
 
-  "_scalekit": "Scalekit credentials are operator env vars — set SCALEKIT_ENV_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET in .env (local) or actor env var settings (Apify Console)",
+  "_scalekit": "Scalekit credentials are operator env vars — set SCALEKIT_ENVIRONMENT_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET in .env (local) or actor env var settings (Apify Console)",
 
   "_youtube": "youtubeIdentifier is the shared YouTube connected account — only needed for YouTube tasks",
   "youtubeIdentifier": "shared-youtube",
