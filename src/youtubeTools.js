@@ -50,7 +50,6 @@ export async function searchYouTube(scalekitActions, accountId, query, { maxResu
     type: 'video',
     order: 'relevance',
     max_results: maxResults,
-    part: 'snippet',
   };
 
   if (publishedAfter) toolInput.published_after = publishedAfter;

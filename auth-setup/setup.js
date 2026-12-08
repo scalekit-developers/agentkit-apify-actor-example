@@ -16,18 +16,18 @@ import 'dotenv/config';
 import { ScalekitClient } from '@scalekit-sdk/node';
 
 const {
-  SCALEKIT_ENV_URL,
+  SCALEKIT_ENVIRONMENT_URL,
   SCALEKIT_CLIENT_ID,
   SCALEKIT_CLIENT_SECRET,
   NOTION_IDENTIFIER = 'shared-notion',
 } = process.env;
 
-if (!SCALEKIT_ENV_URL || !SCALEKIT_CLIENT_ID || !SCALEKIT_CLIENT_SECRET) {
+if (!SCALEKIT_ENVIRONMENT_URL || !SCALEKIT_CLIENT_ID || !SCALEKIT_CLIENT_SECRET) {
   console.error('Missing env vars. Copy .env.example to .env and fill in your Scalekit credentials.');
   process.exit(1);
 }
 
-const scalekit = new ScalekitClient(SCALEKIT_ENV_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET);
+const scalekit = new ScalekitClient(SCALEKIT_ENVIRONMENT_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET);
 const actions = scalekit.actions;
 
 console.log(`\nChecking Notion connection for identifier: "${NOTION_IDENTIFIER}"...\n`);

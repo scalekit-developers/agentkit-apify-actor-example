@@ -40,7 +40,7 @@ try {
   const { userId } = Actor.getEnv();
   const notionIdentifier = userId;
 
-  const scalekitEnvUrl = process.env.SCALEKIT_ENV_URL;
+  const scalekitEnvUrl = process.env.SCALEKIT_ENVIRONMENT_URL;
   const scalekitClientId = process.env.SCALEKIT_CLIENT_ID;
   const scalekitClientSecret = process.env.SCALEKIT_CLIENT_SECRET;
   const apifyToken = process.env.APIFY_TOKEN;
@@ -56,7 +56,7 @@ try {
     throw new Error('An LLM API key is required when using a custom llmBaseUrl. Set input "llmApiKey" or the LLM_API_KEY environment variable.');
   }
   if (!scalekitEnvUrl || !scalekitClientId || !scalekitClientSecret) {
-    throw new Error('Scalekit credentials missing. Set SCALEKIT_ENV_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET as actor environment variables.');
+    throw new Error('Scalekit credentials missing. Set SCALEKIT_ENVIRONMENT_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET as actor environment variables.');
   }
 
   const client = new OpenAI({

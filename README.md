@@ -54,8 +54,8 @@ For YouTube research, the agent:
 ### 1. Install dependencies
 
 ```bash
-git clone https://github.com/scalekit-inc/notion-youtube-agent.git
-cd notion-youtube-agent
+git clone https://github.com/scalekit-developers/agentkit-apify-actor-example.git
+cd agentkit-apify-actor-example
 npm install
 ```
 
@@ -68,7 +68,7 @@ cp .env.example .env
 Edit `.env` with your Scalekit credentials:
 
 ```env
-SCALEKIT_ENV_URL=https://your-env.scalekit.com
+SCALEKIT_ENVIRONMENT_URL=https://your-env.scalekit.com
 SCALEKIT_CLIENT_ID=prd_skc_xxxxx
 SCALEKIT_CLIENT_SECRET=your_secret
 ```
@@ -121,7 +121,7 @@ If Notion or YouTube authorization is needed, the actor writes an `AWAITING_*_AU
 
 ## Input Reference
 
-Scalekit credentials (`SCALEKIT_ENV_URL`, `SCALEKIT_CLIENT_ID`, `SCALEKIT_CLIENT_SECRET`) are set as actor environment variables, not input fields. LLM inference uses [Apify's OpenRouter proxy](https://apify.com/apify/openrouter) by default — no external API key needed; LLM costs are billed to your Apify credits. If you override `llmBaseUrl` to use a different provider, supply an API key via `llmApiKey` input or the `LLM_API_KEY` environment variable. To let the actor create a missing Notion page, set either `notionDefaultParentPageId` / `NOTION_DEFAULT_PARENT_PAGE_ID` or `notionDefaultDatabaseId` / `NOTION_DEFAULT_DATABASE_ID`.
+Scalekit credentials (`SCALEKIT_ENVIRONMENT_URL`, `SCALEKIT_CLIENT_ID`, `SCALEKIT_CLIENT_SECRET`) are set as actor environment variables, not input fields. LLM inference uses [Apify's OpenRouter proxy](https://apify.com/apify/openrouter) by default — no external API key needed; LLM costs are billed to your Apify credits. If you override `llmBaseUrl` to use a different provider, supply an API key via `llmApiKey` input or the `LLM_API_KEY` environment variable. To let the actor create a missing Notion page, set either `notionDefaultParentPageId` / `NOTION_DEFAULT_PARENT_PAGE_ID` or `notionDefaultDatabaseId` / `NOTION_DEFAULT_DATABASE_ID`.
 
 | Field | Required | Default | Description |
 |---|---|---|---|
@@ -167,7 +167,7 @@ apify login
 apify push
 ```
 
-After pushing, set `SCALEKIT_ENV_URL`, `SCALEKIT_CLIENT_ID`, `SCALEKIT_CLIENT_SECRET`, and optionally `NOTION_DEFAULT_PARENT_PAGE_ID` or `NOTION_DEFAULT_DATABASE_ID` in **Actor Settings → Environment variables** in the Apify console. No LLM API key is needed — the actor uses [Apify's OpenRouter proxy](https://apify.com/apify/openrouter) and bills LLM usage to your Apify credits.
+After pushing, set `SCALEKIT_ENVIRONMENT_URL`, `SCALEKIT_CLIENT_ID`, `SCALEKIT_CLIENT_SECRET`, and optionally `NOTION_DEFAULT_PARENT_PAGE_ID` or `NOTION_DEFAULT_DATABASE_ID` in **Actor Settings → Environment variables** in the Apify console. No LLM API key is needed — the actor uses [Apify's OpenRouter proxy](https://apify.com/apify/openrouter) and bills LLM usage to your Apify credits.
 
 To enable Pay-Per-Event pricing, go to **Actor Settings → Monetisation**:
 
@@ -180,7 +180,7 @@ To enable Pay-Per-Event pricing, go to **Actor Settings → Monetisation**:
 
 ## How Authentication Works
 
-This actor uses [Scalekit Agent Auth](https://docs.scalekit.com/agent-auth/quickstart/) to connect to Notion and YouTube. Scalekit stores OAuth tokens, handles refresh, and proxies API calls.
+This actor uses [Scalekit](https://docs.scalekit.com/agentkit/quickstart/) to connect to Notion and YouTube. Scalekit stores OAuth tokens, handles refresh, and proxies API calls.
 
 Auth flow on each run:
 
